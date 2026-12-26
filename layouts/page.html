@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="container reading">
+  <a class="section-kicker" href="{{ .Parent.RelPermalink }}">← {{ .Parent.LinkTitle }}</a>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description }}</p>
+  {{ if .Params.contents }}
+    <aside aria-label="On this page">{{ .TableOfContents }}</aside>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <a class="btn btn-primary" href="/#quickstart">Try Swarm Deploy →</a>
+</article>
+{{ end }}
