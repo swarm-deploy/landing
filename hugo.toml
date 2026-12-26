@@ -1,0 +1,7 @@
+baseURL = 'https://swarm-deploy.dev/'
+title = 'Swarm Deploy'
+disableKinds = ['taxonomy', 'term', 'rss']
+enableRobotsTXT = true
+
+[markup.highlight]
+style = 'github-dark'

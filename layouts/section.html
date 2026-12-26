@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="container reading">
+  <a class="section-kicker" href="/">← Swarm Deploy</a>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description }}</p>
+  {{ range .RegularPages.ByWeight }}
+  <a class="entry" href="{{ .RelPermalink }}">
+    <strong>{{ .Title }} →</strong>
+    <span>{{ .Description }}</span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}
