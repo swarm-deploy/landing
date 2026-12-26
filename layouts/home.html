@@ -63,9 +63,22 @@
       </div>
     </section>
 
+    <section class="operations section-pad">
+      <div class="container ops-grid">
+        <div class="ops-copy reveal">
+          <div class="section-kicker">01 / Docker Swarm UI</div>
+          <h2>Which service<br/><span>changed?</span></h2>
+          <p>Start with the stack overview. Open a deployment to check the commit and the failed attempt. Switch to Realtime to see which tasks are running now.</p>
+          <a class="text-link" href="/docker-swarm-ui/">Explore the web UI →</a>
+        </div>
+        <a class="preview reveal" href="/screenshots/overview.webp">
+          <img src="/screenshots/overview.webp" width="1376" height="850" loading="lazy" alt="Swarm Deploy overview showing deployments, alerts and stack sync status">
+        </a>
+      </div>
+    </section>
     <section class="statement section-pad" id="product">
       <div class="container">
-        <div class="section-kicker reveal">01 / PRODUCT</div>
+        <div class="section-kicker reveal">02 / PRODUCT</div>
         <div class="statement-grid">
           <h2 class="reveal">One Git repository.<br/><span>Every stack.</span></h2>
           <p class="reveal delay-1">Keep your stack definitions and Compose files in Git. Swarm Deploy compares each service with its last successful deployment and includes referenced files in the comparison.</p>
@@ -101,7 +114,7 @@
 
     <section class="workflow section-pad" id="workflow">
       <div class="container">
-        <div class="section-kicker reveal">02 / WORKFLOW</div>
+        <div class="section-kicker reveal">03 / WORKFLOW</div>
         <div class="workflow-head reveal"><h2>Commit. Reconcile. <span>Done.</span></h2><p>No bespoke deployment pipeline required for every stack.</p></div>
         <div class="flow-board reveal delay-1">
           <div class="flow-node">
@@ -128,19 +141,6 @@
       </div>
     </section>
 
-    <section class="operations section-pad">
-      <div class="container ops-grid">
-        <div class="ops-copy reveal">
-          <div class="section-kicker">03 / Docker Swarm UI</div>
-          <h2>Which service<br/><span>changed?</span></h2>
-          <p>Start with the stack overview. Open a deployment to check the commit and the failed attempt. Switch to Realtime to see which tasks are running now.</p>
-          <a class="text-link" href="/docker-swarm-ui/">Explore the web UI →</a>
-        </div>
-        <a class="preview reveal" href="/docker-swarm-ui/">
-          <img src="/screenshots/overview.webp" width="1376" height="850" loading="lazy" alt="Swarm Deploy overview showing deployments, alerts and stack sync status">
-        </a>
-      </div>
-    </section>
     <section class="section-pad investigation">
       <div class="container ops-grid">
         <div class="ops-copy reveal">
@@ -149,7 +149,7 @@
           <p>Attach the deployment to a chat and ask why it failed. With the relevant tools enabled, the assistant can check init job logs and compare the attempt with current service health.</p>
           <a class="text-link" href="/guides/assistant/">Walk through an investigation →</a>
         </div>
-        <a class="preview reveal" href="/guides/assistant/">
+        <a class="preview reveal" href="/screenshots/alerts.webp">
           <img src="/screenshots/alerts.webp" width="1376" height="850" loading="lazy" alt="An active alert for a failed payments deployment">
         </a>
       </div>
@@ -178,17 +178,17 @@
           <div class="section-kicker">06 / GET STARTED</div>
           <h2>Deploy your first<br/><span>Swarm service.</span></h2>
           <p>Use an isolated, disposable Swarm manager. The demo mounts the Docker socket, follows a public repository and exposes ports 8080 and 8082 without authentication.</p>
-          <p>After the first sync, check the <a href="http://localhost:8080/stacks/basic-whoami">basic-whoami stack</a> on the manager. Expect one running replica.</p>
           <a class="text-link" href="https://github.com/swarm-deploy/deploy-examples/tree/main/01-basic">Prerequisites, verification and cleanup ↗</a>
         </div>
-        <div class="code-card reveal delay-1">
-          <div class="code-head"><span>Swarm manager · Bash</span><button class="copy-btn" type="button" aria-live="polite">Copy</button></div>
-          <pre><code>git clone https://github.com/swarm-deploy/deploy-examples.git
+        <div class="quick-example reveal delay-1">
+          <pre data-title="Swarm manager · Bash"><code>git clone https://github.com/swarm-deploy/deploy-examples.git
 cd deploy-examples/01-basic
 docker node update --label-add swarm-deploy.data=true \
   "$(docker info --format '{{ "{{.Swarm.NodeID}}" }}')"
 docker stack deploy --detach=false \
   -c docker-compose.yaml swarm-deploy</code></pre>
+          <p>After the first sync, open this address on the manager. Expect one running replica.</p>
+          <pre data-title="Demo stack URL"><code>http://localhost:8080/stacks/basic-whoami</code></pre>
         </div>
       </div>
     </section>

@@ -23,7 +23,11 @@ docker stack deploy --detach=false -c docker-compose.yaml swarm-deploy
 docker stack services basic-whoami
 ```
 
-The node label keeps SQLite on that manager. If the first sync is still running, retry the last command. Look for `basic-whoami_whoami` at `1/1`. Open the [demo stack](http://localhost:8080/stacks/basic-whoami) on the manager and check the commit against your fork.
+The node label keeps SQLite on that manager. If the first sync is still running, retry the last command. Look for `basic-whoami_whoami` at `1/1`. Open this address on the manager and check the commit against your fork.
+
+```text
+http://localhost:8080/stacks/basic-whoami
+```
 
 ## Deploy a change through Git
 

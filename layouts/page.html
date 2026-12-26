@@ -4,7 +4,10 @@
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ .Description }}</p>
   {{ if .Params.contents }}
-    <aside aria-label="On this page">{{ .TableOfContents }}</aside>
+    <details class="contents" open>
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
   <a class="btn btn-primary" href="/#quickstart">Try Swarm Deploy →</a>

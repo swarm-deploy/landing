@@ -43,5 +43,12 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  <dialog class="viewer" aria-label="Screenshot">
+    <div class="viewer-actions">
+      <button type="button" class="zoom">Zoom in</button>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </div>
+    <div class="viewer-frame"><img alt=""></div>
+  </dialog>
 </body>
 </html>
